@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Reagendar sesión')}"></head>
+<body>
+<div class="app">
+  <header th:replace="~{fragmentos :: barra('Reagendar', '/trabajos/' + ${s.trabajo.id})}"></header>
+  <main>
+    <div th:replace="~{fragmentos :: mensajes}"></div>
+    <section class="tarjeta">
+      <div class="rotulo">Hora actual</div>
+      <p><b th:text="${@fmt.sesion(s)}">martes 24, 11:00 a 14:00</b></p>
+    </section>
+
+    <!-- RF08.2 y RN06: el aviso va antes de elegir -->
+    <div th:if="${c.prerreservada}" class="aviso neutro">Tu hora está prerreservada: puedes cambiarla sin costo.</div>
+    <div th:if="${!c.prerreservada and c.puedeReagendar}" class="aviso info">
+      Faltan <span th:text="${c.horasQueFaltan}">72</span> horas: puedes reagendar <b style="display:inline">una vez</b> conservando tu abono.</div>
+    <div th:if="${!c.puedeReagendar}" class="aviso error">
+      <b>No se puede reagendar conservando el abono</b>
+      <span th:if="${!c.conservaAbono}" th:text="'Faltan ' + ${c.horasQueFaltan} + ' horas y el plazo es de ' + ${c.horasDePlazo} + ' horas.'"></span>
+      <span th:if="${c.conservaAbono}">Ya se reagendó una vez con este abono.</span>
+      <span th:if="${esCliente}">Puedes mantener tu sesión o cancelarla.</span>
+      <span th:unless="${esCliente}">Solo se puede si el cambio lo pide el estudio.</span>
+    </div>
+
+    <th:block th:if="${c.puedeReagendar or !esCliente}">
+      <div class="semana">
+        <a th:href="@{/sesiones/{id}/reagendar(id=${s.id}, semana=${semanaAnterior})}" th:if="${semanaAnterior != null}" aria-label="Semana anterior">‹</a>
+        <span th:if="${semanaAnterior == null}" class="nada" aria-hidden="true">‹</span>
+        <span th:text="${@fmt.diaCorto(lunes)} + ' – ' + ${@fmt.diaCorto(domingo)}">semana</span>
+        <a th:href="@{/sesiones/{id}/reagendar(id=${s.id}, semana=${semanaSiguiente})}" aria-label="Semana siguiente">›</a>
+      </div>
+      <form th:action="@{/sesiones/{id}/reagendar(id=${s.id})}" method="post">
+        <div th:if="${porDia.isEmpty()}" class="vacio">No hay otras horas libres esta semana.</div>
+        <th:block th:each="d : ${porDia}">
+          <div class="dia" th:text="${@fmt.dia(d.key)}">martes 24</div>
+          <label class="hora" th:each="b : ${d.value}">
+            <input type="radio" name="bloque" th:value="${b.id}" required>
+            <span><span th:text="${@fmt.rango(b)}">11:00 a 14:00</span><span class="muy-chico" th:text="${@fmt.horas(b.duracionHoras())}">3 h</span></span>
+          </label>
+        </th:block>
+        <label th:unless="${esCliente}" class="aceptar">
+          <input type="checkbox" name="porElEstudio" value="true">
+          <span>El cambio lo pide el estudio (no cuenta para la política del cliente)</span>
+        </label>
+        <button th:unless="${porDia.isEmpty()}" class="boton" type="submit">Cambiar a esta hora</button>
+      </form>
+    </th:block>
+
+    <a class="boton contorno" th:href="@{/trabajos/{id}(id=${s.trabajo.id})}">Mantener mi hora</a>
+    <a th:if="${!c.puedeReagendar}" class="boton peligro" th:href="@{/sesiones/{id}/cancelar(id=${s.id})}">Cancelar la sesión</a>
+  </main>
+  <nav th:replace="~{fragmentos :: menu('trabajos')}"></nav>
+</div>
+</body>
+</html>

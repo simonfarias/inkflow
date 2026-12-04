@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Cancelar sesión')}"></head>
+<body>
+<div class="app">
+  <header th:replace="~{fragmentos :: barra('Sesión', '/trabajos/' + ${s.trabajo.id})}"></header>
+  <main>
+    <section class="tarjeta">
+      <div class="rotulo">Sesión</div>
+      <p><b th:text="${@fmt.sesion(s)}">martes 24, 11:00 a 14:00</b></p>
+      <p class="chico" th:text="${s.trabajo.cliente.nombre} + ' con ' + ${s.trabajo.tatuador.nombre}">Cliente con tatuador</p>
+    </section>
+
+    <!-- Pantalla D del wireframe: RF08.2, la consecuencia se muestra antes de confirmar (RN06) -->
+    <div class="dialogo" role="alertdialog" aria-labelledby="pregunta">
+      <h1 id="pregunta" th:text="${esCliente} ? '¿Cancelar tu sesión?' : '¿Cancelar la sesión?'">¿Cancelar tu sesión?</h1>
+      <p th:if="${c.prerreservada}">La hora está prerreservada y todavía no hay un abono validado: si la cancelas, se libera y no se pierde nada.</p>
+      <p th:if="${!c.prerreservada and c.conservaAbono}">
+        Faltan <b style="display:inline" th:text="${c.horasQueFaltan} + ' horas'">60 horas</b>. Como avisas con
+        <span th:text="${c.horasDePlazo}">48</span> horas o más, <b style="display:inline">el abono de
+        <span th:text="${@fmt.pesos(c.montoAbono)}">$40.000</span> se conserva</b> para una próxima hora.</p>
+      <p th:if="${!c.prerreservada and !c.conservaAbono}">
+        Faltan <b style="display:inline" th:text="${c.horasQueFaltan} + ' horas'">30 horas</b>. Según las condiciones que
+        aceptaste, si cancelas ahora <b style="display:inline;color:var(--acento)">pierdes el abono de
+        <span th:text="${@fmt.pesos(c.montoAbono)}">$40.000</span></b>.
+        <span th:if="${esCliente}">Si quieres conservarlo, todavía puedes hablar con el estudio.</span></p>
+
+      <a class="boton" th:href="@{/trabajos/{id}(id=${s.trabajo.id})}">Mantener mi sesión</a>
+      <form th:action="@{/sesiones/{id}/cancelar(id=${s.id})}" method="post">
+        <label th:unless="${esCliente}" class="aceptar">
+          <input type="checkbox" name="porElEstudio" value="true">
+          <span>La cancela el estudio (por ejemplo, el tatuador no puede): el cliente conserva el abono</span>
+        </label>
+        <button class="boton peligro" type="submit">Cancelar de todos modos</button>
+      </form>
+    </div>
+  </main>
+  <nav th:replace="~{fragmentos :: menu('trabajos')}"></nav>
+</div>
+</body>
+</html>

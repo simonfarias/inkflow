@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Reservar sesión')}"></head>
+<body>
+<div class="app">
+  <header th:replace="~{fragmentos :: barra('Reservar sesión', '/trabajos/' + ${t.id})}"></header>
+  <main>
+    <div th:replace="~{fragmentos :: mensajes}"></div>
+    <!-- Pantalla B del wireframe: CU07 + CU16 (RF07.1). Familiaridad: "hora", no "bloque". -->
+    <p class="sub">Horas libres de <b th:text="${t.tatuador.nombreCorto}">Juan Pablo</b> para una sesión de
+      <b th:text="${@fmt.horas(t.duracionSesionHoras())}">3 h</b></p>
+
+    <div class="semana">
+      <a th:if="${semanaAnterior != null}" th:href="@{/trabajos/{id}/reservar(id=${t.id}, semana=${semanaAnterior})}" aria-label="Semana anterior">‹</a>
+      <span th:if="${semanaAnterior == null}" class="nada" aria-hidden="true">‹</span>
+      <span th:text="${@fmt.diaCorto(lunes)} + ' – ' + ${@fmt.diaCorto(domingo)}">23 – 29 nov</span>
+      <a th:href="@{/trabajos/{id}/reservar(id=${t.id}, semana=${semanaSiguiente})}" aria-label="Semana siguiente">›</a>
+    </div>
+
+    <form th:action="@{/trabajos/{id}/reservar/confirmar(id=${t.id})}" method="get" id="formReserva">
+      <!-- CU07 2a: no hay horas donde quepa la sesión -->
+      <div th:if="${porDia.isEmpty()}" class="vacio">
+        No hay horas libres esta semana donde quepa tu sesión.<br>Prueba con la semana siguiente.
+      </div>
+      <th:block th:each="d : ${porDia}">
+        <div class="dia" th:text="${@fmt.dia(d.key)}">martes 24</div>
+        <label class="hora" th:each="b : ${d.value}">
+          <input type="radio" name="bloque" th:value="${b.id}" required>
+          <span><span th:text="${@fmt.rango(b)}">11:00 a 14:00</span>
+            <span class="muy-chico" th:text="${@fmt.horas(b.duracionHoras())}">3 h</span></span>
+        </label>
+      </th:block>
+
+      <th:block th:unless="${porDia.isEmpty()}">
+        <section class="tarjeta" style="margin-top:12px">
+          <div class="rotulo">Condiciones del estudio</div>
+          <p class="chico" th:text="${condiciones}">Con 48 horas o más...</p>
+        </section>
+        <!-- RF07.3; recuperabilidad: "Continuar" se activa solo al aceptar -->
+        <label class="aceptar">
+          <input type="checkbox" name="acepta" value="true" id="acepta" required>
+          <span>Leí y acepto las condiciones de cancelación</span>
+        </label>
+        <button class="boton" type="submit" id="continuar">Continuar</button>
+        <p class="ayuda" style="text-align:center">Se activa al aceptar las condiciones</p>
+      </th:block>
+    </form>
+  </main>
+  <nav th:replace="~{fragmentos :: menu('trabajos')}"></nav>
+</div>
+<script>
+  // Mejora progresiva: sin JavaScript el servidor igual exige aceptar las condiciones (CU07 5a).
+  (function () {
+    var acepta = document.getElementById('acepta'), boton = document.getElementById('continuar');
+    if (!acepta || !boton) return;
+    var actualizar = function () { boton.disabled = !acepta.checked; };
+    acepta.addEventListener('change', actualizar);
+    actualizar();
+  })();
+</script>
+</body>
+</html>

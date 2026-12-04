@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Mi horario')}"></head>
+<body>
+<div class="app">
+  <header th:replace="~{fragmentos :: barra('Mi horario', null)}"></header>
+  <main>
+    <div th:replace="~{fragmentos :: mensajes}"></div>
+
+    <!-- CU06 paso 3: nueva hora libre, de la duración que necesites (RF06.1) -->
+    <form th:action="@{/disponibilidad}" method="post" class="tarjeta">
+      <div class="rotulo">Agregar hora libre</div>
+      <label class="campo" for="fecha">Día</label>
+      <input id="fecha" name="fecha" type="date" th:min="${hoy}" required th:value="${fecha}">
+      <div class="dos-columnas">
+        <div><label class="campo" for="inicio">Desde</label>
+          <input id="inicio" name="inicio" type="time" step="900" required th:value="${inicio}"></div>
+        <div><label class="campo" for="termino">Hasta</label>
+          <input id="termino" name="termino" type="time" step="900" required th:value="${termino}"></div>
+      </div>
+      <button class="boton" type="submit">Agregar</button>
+    </form>
+
+    <div class="semana">
+      <a th:href="@{/disponibilidad(semana=${semanaAnterior})}" aria-label="Semana anterior">‹</a>
+      <span th:text="${@fmt.diaCorto(lunes)} + ' – ' + ${@fmt.diaCorto(domingo)}">semana</span>
+      <a th:href="@{/disponibilidad(semana=${semanaSiguiente})}" aria-label="Semana siguiente">›</a>
+    </div>
+
+    <th:block th:each="d : ${porDia}">
+      <div class="dia" th:text="${@fmt.dia(d.key)}">lunes 7</div>
+      <p th:if="${#lists.isEmpty(d.value)}" class="muy-chico" style="margin:0 0 6px">Sin horas.</p>
+      <div th:each="b : ${d.value}" class="bloque" th:classappend="${!b.estaLibre()} ? 'ocupado'">
+        <span>
+          <b th:text="${@fmt.rango(b)}">11:00 a 14:00</b>
+          <span class="muy-chico" th:text="${@fmt.horas(b.duracionHoras())}">3 h</span><br>
+          <span th:if="${b.estaLibre()}" class="muy-chico">Libre</span>
+          <a th:unless="${b.estaLibre()}" class="muy-chico" th:href="@{/trabajos/{id}(id=${b.sesionVigente.trabajo.id})}"
+             th:text="${b.sesionVigente.trabajo.cliente.nombre} + ' · ' + ${b.sesionVigente.estado.etiqueta}">Cliente · Confirmada</a>
+        </span>
+        <!-- CU06 3b: solo se eliminan horas libres -->
+        <form th:if="${b.estaLibre() and !b.tieneHistorial()}" th:action="@{/disponibilidad/{id}/eliminar(id=${b.id})}" method="post" class="en-linea">
+          <input type="hidden" name="semana" th:value="${lunes}">
+          <button class="boton contorno chico" type="submit">Eliminar<span class="solo-lector" th:text="' la hora ' + ${@fmt.rango(b)}"> la hora</span></button>
+        </form>
+      </div>
+    </th:block>
+  </main>
+  <nav th:replace="~{fragmentos :: menu('horario')}"></nav>
+</div>
+</body>
+</html>

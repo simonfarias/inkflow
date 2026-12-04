@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Responder cotización')}"></head>
+<body>
+<div class="app">
+  <header th:replace="~{fragmentos :: barra('Responder cotización', '/solicitudes')}"></header>
+  <main>
+    <div th:replace="~{fragmentos :: mensajes}"></div>
+
+    <!-- CU02 paso 3: revisar la idea, la zona, el tamaño y las referencias -->
+    <section class="tarjeta">
+      <div class="rotulo" th:text="'Solicitud de ' + ${t.cliente.nombre}">Solicitud</div>
+      <p th:text="${t.idea}">Idea</p>
+      <p class="chico" th:text="${t.zona.etiqueta} + ' · ' + ${t.tamanoCm} + ' cm aprox.'">Mano · 6 cm</p>
+      <div th:if="${!#lists.isEmpty(t.referencias)}" class="miniaturas">
+        <a th:each="r : ${t.referencias}" th:href="@{/trabajos/{id}/archivos/{r}(id=${t.id}, r=${r})}" target="_blank" rel="noopener">
+          <img th:src="@{/trabajos/{id}/archivos/{r}(id=${t.id}, r=${r})}" alt="Imagen de referencia"></a>
+      </div>
+    </section>
+
+    <!-- CU02 paso 4 (RF02.2) -->
+    <form th:action="@{/solicitudes/{id}(id=${t.id})}" method="post" class="tarjeta">
+      <div class="rotulo">Tu cotización</div>
+      <div class="opciones" role="radiogroup" aria-label="Tipo de precio">
+        <label class="opcion" th:each="tp : ${tipos}">
+          <input type="radio" name="tipoPrecio" th:value="${tp}" th:checked="${tp == tipoPrecio}" required>
+          <span th:text="${tp.etiqueta}">Precio cerrado</span>
+        </label>
+      </div>
+      <p class="ayuda">Cerrado: valor total del trabajo. Por sesión: valor de cada sesión, para proyectos grandes.</p>
+
+      <div class="dos-columnas">
+        <div>
+          <label class="campo" for="valor">Valor ($)</label>
+          <input id="valor" name="valor" type="number" inputmode="numeric" min="1" step="1000" required th:value="${valor}">
+        </div>
+        <div>
+          <label class="campo" for="montoAbono">Abono ($)</label>
+          <input id="montoAbono" name="montoAbono" type="number" inputmode="numeric" th:min="${abonoMinimo}" step="1000" required th:value="${montoAbono}">
+        </div>
+        <div>
+          <label class="campo" for="sesiones">Sesiones estimadas</label>
+          <input id="sesiones" name="sesiones" type="number" inputmode="numeric" min="1" th:max="${maxSesiones}" required th:value="${sesiones}">
+        </div>
+        <div>
+          <label class="campo" for="duracionHoras">Horas por sesión</label>
+          <input id="duracionHoras" name="duracionHoras" type="number" inputmode="decimal" min="0.5" th:max="${maxHoras}" step="0.5" required th:value="${duracionHoras}">
+        </div>
+      </div>
+      <p class="ayuda" th:text="'El abono mínimo del estudio es ' + ${@fmt.pesos(abonoMinimo)} + '. Con el abono, el cliente reserva su hora.'">Abono mínimo</p>
+
+      <button class="boton" type="submit">Enviar cotización</button>
+    </form>
+  </main>
+  <nav th:replace="~{fragmentos :: menu('solicitudes')}"></nav>
+</div>
+</body>
+</html>

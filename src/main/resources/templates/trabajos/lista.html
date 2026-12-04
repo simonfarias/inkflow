@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza(${esCliente} ? 'Mis trabajos' : 'Trabajos')}"></head>
+<body>
+<div class="app">
+  <header th:replace="~{fragmentos :: barra(${esCliente} ? 'Mis trabajos' : 'Trabajos', null)}"></header>
+  <p class="quien">Hola, <b th:text="${yo.nombreCorto}">Camila</b>
+    <span th:if="${esTatuador}">· tatuador</span><span th:if="${esRecepcion}">· recepción</span><span th:if="${esDueno}">· dueño</span></p>
+  <main>
+    <div th:replace="~{fragmentos :: mensajes}"></div>
+
+    <!-- RF13.4: búsqueda por cliente y filtro por estado (solo el personal ve trabajos de varios clientes) -->
+    <form th:unless="${esCliente}" th:action="@{/trabajos}" method="get" class="filtros" role="search">
+      <input type="search" name="q" th:value="${q}" placeholder="Buscar por cliente" aria-label="Buscar por nombre del cliente">
+      <select name="estado" aria-label="Filtrar por estado">
+        <option value="">Todos</option>
+        <option th:each="e : ${estados}" th:value="${e}" th:text="${e.etiqueta}" th:selected="${e == estado}">Estado</option>
+      </select>
+      <button class="boton contorno chico" type="submit">Buscar</button>
+    </form>
+
+    <a th:if="${esCliente}" class="boton" th:href="@{/trabajos/nuevo}" style="margin-bottom:14px">Pedir una cotización</a>
+
+    <a th:each="t : ${trabajos}" class="tarjeta enlace" th:href="@{/trabajos/{id}(id=${t.id})}">
+      <div class="fila">
+        <b th:text="${#strings.abbreviate(t.idea, 60)}">Manga japonesa</b>
+        <span class="estado" th:classappend="${t.estado.name()}" th:text="${t.estado.etiqueta}">Cotizado</span>
+      </div>
+      <p class="chico">
+        <span th:unless="${esCliente}" th:text="${t.cliente.nombre} + ' · '">Camila Rojas · </span>
+        <span th:text="${t.tatuador.nombre}">Juan Pablo</span> ·
+        <span th:text="${t.zona.etiqueta}">Brazo</span>
+      </p>
+      <p class="muy-chico" th:text="'Solicitado el ' + ${@fmt.fecha(t.fechaSolicitud.toLocalDate())}">Solicitado el 3 dic 2026</p>
+    </a>
+
+    <!-- CU13 2a: ningún trabajo coincide -->
+    <div th:if="${#lists.isEmpty(trabajos)}" class="vacio">
+      <p th:if="${filtrando}">Ningún trabajo coincide con la búsqueda.</p>
+      <p th:unless="${filtrando}" th:text="${esCliente} ? 'Todavía no tienes trabajos. Pide tu primera cotización.' : 'No hay trabajos todavía.'">Sin trabajos</p>
+    </div>
+  </main>
+  <nav th:replace="~{fragmentos :: menu('trabajos')}"></nav>
+</div>
+</body>
+</html>

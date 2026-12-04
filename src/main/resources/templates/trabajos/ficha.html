@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza(${esCliente} ? 'Mi trabajo' : 'Ficha del trabajo')}"></head>
+<body>
+<div class="app">
+  <header th:replace="~{fragmentos :: barra(${esCliente} ? 'Mi trabajo' : 'Ficha del trabajo', '/trabajos')}"></header>
+  <main th:with="cot=${t.cotizacion}, e=${t.estado.name()}">
+    <div th:replace="~{fragmentos :: mensajes}"></div>
+
+    <h1 th:text="${#strings.abbreviate(t.idea, 70)}">Manga brazo izquierdo</h1>
+    <p class="sub">
+      <span th:unless="${esCliente}" th:text="${t.cliente.nombre} + ' · '">Camila Rojas · </span>
+      con <b th:text="${t.tatuador.nombre}">Juan Pablo</b>
+    </p>
+
+    <!-- RN11: línea de estados (principio de guía al usuario) -->
+    <ol th:if="${e != 'CANCELADO'}" class="linea" aria-label="Estado del trabajo">
+      <li th:each="paso : ${t.lineaDeEstados()}"
+          th:classappend="${paso == t.estado} ? 'actual' : (${t.alcanzo(paso)} ? 'hecho' : '')"
+          th:attr="aria-current=${paso == t.estado} ? 'step' : null">
+        <span class="punto"></span><span th:text="${paso.etiqueta}">Estado</span>
+      </li>
+    </ol>
+    <p th:if="${e == 'CANCELADO'}"><span class="estado CANCELADO">Cancelado</span></p>
+
+    <div class="aviso info" role="status">
+      <b>Siguiente paso</b>
+      <span th:text="${@guia.siguientePaso(t, yo)}">Reserva tu primera sesión.</span>
+    </div>
+
+    <!-- Acción principal según el rol y el estado -->
+    <a th:if="${esCliente and t.admiteAbonos() and !t.tieneSesionPrerreservada()}" class="boton" th:href="@{/trabajos/{id}/reservar(id=${t.id})}">Reservar sesión</a>
+    <a th:if="${esAsignado and e == 'SOLICITADO'}" class="boton" th:href="@{/solicitudes/{id}(id=${t.id})}">Responder cotización</a>
+
+    <!-- Cotización (RF02, RF15) -->
+    <section th:if="${cot != null}" class="tarjeta" style="margin-top:14px">
+      <div class="rotulo" th:text="'Cotización de ' + ${t.tatuador.nombreCorto}">Cotización</div>
+      <p><b th:text="${cot.tipoPrecio.etiqueta}">Precio por sesión</b>:
+        <span class="cifra" th:text="${@fmt.pesos(cot.valor)}">$120.000</span></p>
+      <p th:text="${cot.sesionesEstimadas} + (${cot.sesionesEstimadas == 1} ? ' sesión de ' : ' sesiones de ') + ${@fmt.horas(cot.duracionSesionHoras)} + ' aprox.'">5 sesiones de 3 h aprox.</p>
+      <p>Abono para reservar: <span class="cifra" th:text="${@fmt.pesos(cot.montoAbono)}">$40.000</span></p>
+      <p th:if="${cot.tipoPrecio.name() == 'POR_SESION'}" class="chico">
+        Valor estimado del trabajo: <span th:text="${@fmt.pesos(t.valorAcordado())}">$600.000</span></p>
+      <th:block th:if="${esCliente and e == 'COTIZADO'}">
+        <form th:action="@{/trabajos/{id}/aceptar(id=${t.id})}" method="post">
+          <button class="boton" type="submit">Aceptar cotización</button>
+        </form>
+        <a class="boton contorno" th:href="@{/trabajos/{id}/rechazar(id=${t.id})}">Rechazar</a>
+      </th:block>
+    </section>
+
+    <!-- Abonos y saldo (RF03, RN05) -->
+    <section th:if="${cot != null}" class="tarjeta">
+      <div class="rotulo">Abono y saldo</div>
+      <p th:if="${#lists.isEmpty(t.abonos)}">Sin abono todavía.</p>
+      <div th:each="a : ${t.abonos}" class="fila">
+        <span>
+          <span class="cifra" th:text="${@fmt.pesos(a.monto)}">$40.000</span>
+          <span class="muy-chico" th:text="${@fmt.fecha(a.fechaTransferencia)}">24 nov</span>
+          <a th:if="${puedeVerArchivos and a.comprobante != null}" class="muy-chico"
+             th:href="@{/trabajos/{id}/archivos/{r}(id=${t.id}, r=${a.comprobante})}" target="_blank" rel="noopener">ver comprobante</a>
+          <span th:if="${a.motivoRechazo != null}" class="muy-chico" th:text="'· ' + ${a.motivoRechazo}"></span>
+        </span>
+        <span class="estado" th:classappend="${a.estado.name()}" th:text="${a.estado.etiqueta}">Validado</span>
+      </div>
+      <div class="fila" style="border-top:1px solid var(--gris-4); padding-top:6px; margin-top:8px">
+        <span>Saldo pendiente</span><span class="cifra" th:text="${@fmt.pesos(t.saldoPendiente())}">$560.000</span>
+      </div>
+      <a th:if="${puedeAbonos and t.admiteAbonos()}" class="boton contorno chico" style="margin-top:10px"
+         th:href="@{/trabajos/{id}/abonos/nuevo(id=${t.id})}">Registrar abono recibido</a>
+    </section>
+
+    <!-- Sesiones (RF07, RF08) -->
+    <section th:if="${t.admiteAbonos() or !#lists.isEmpty(t.sesiones)}" class="tarjeta">
+      <div class="rotulo">Sesiones</div>
+      <p th:if="${#lists.isEmpty(t.sesiones)}">Todavía no hay sesiones reservadas.</p>
+      <div th:each="s : ${t.sesiones}" style="padding:6px 0; border-bottom:1px solid var(--gris-4)">
+        <div class="fila">
+          <span th:text="${@fmt.sesion(s)}">martes 24 de noviembre, 11:00 a 14:00</span>
+          <span class="estado" th:classappend="${s.estado.name()}" th:text="${s.estado.etiqueta}">Confirmada</span>
+        </div>
+        <div th:if="${s.estaVigente() and puedeSesiones}" class="botones-fila" style="margin-top:6px">
+          <a class="boton contorno chico" th:href="@{/sesiones/{id}/reagendar(id=${s.id})}">Reagendar</a>
+          <a class="boton peligro chico" th:href="@{/sesiones/{id}/cancelar(id=${s.id})}">Cancelar sesión</a>
+        </div>
+        <form th:if="${s.estaVigente() and !esCliente and puedeSesiones and !s.inicio().isAfter(ahora)}"
+              th:action="@{/sesiones/{id}/inasistencia(id=${s.id})}" method="post" style="margin-top:6px">
+          <button class="boton contorno chico" type="submit">El cliente no llegó</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Idea y referencias (RF01) -->
+    <section class="tarjeta">
+      <div class="rotulo">Idea</div>
+      <p th:text="${t.idea}">Idea completa</p>
+      <p class="chico" th:text="${t.zona.etiqueta} + ' · ' + ${t.tamanoCm} + ' cm aprox.'">Brazo · 40 cm</p>
+      <div th:if="${puedeVerArchivos and !#lists.isEmpty(t.referencias)}" class="miniaturas">
+        <a th:each="r : ${t.referencias}" th:href="@{/trabajos/{id}/archivos/{r}(id=${t.id}, r=${r})}" target="_blank" rel="noopener">
+          <img th:src="@{/trabajos/{id}/archivos/{r}(id=${t.id}, r=${r})}" alt="Imagen de referencia">
+        </a>
+      </div>
+    </section>
+
+    <section class="tarjeta">
+      <div class="rotulo">Diseño aprobado</div>
+      <p class="chico">Todavía no hay una versión aprobada.</p>
+    </section>
+
+    <!-- Datos del cliente y salud: solo el personal (RF13.1, RF13.5, RNF01) -->
+    <section th:unless="${esCliente}" class="tarjeta">
+      <div class="rotulo">Cliente</div>
+      <dl class="datos">
+        <dt>Nombre</dt><dd th:text="${t.cliente.nombre}">Camila</dd>
+        <dt>Teléfono</dt><dd><a th:href="'tel:' + ${t.cliente.telefono}" th:text="${t.cliente.telefono}">+56</a></dd>
+        <dt>Correo</dt><dd th:text="${t.cliente.correo}">correo</dd>
+      </dl>
+      <a th:if="${puedeVerCuestionario}" class="boton contorno chico" style="margin-top:10px"
+         th:href="@{/trabajos/{id}/cuestionario(id=${t.id})}">Ver cuestionario de salud</a>
+      <p th:if="${!puedeVerCuestionario and t.consentimiento != null}" class="muy-chico" style="margin-top:8px">
+        El cuestionario de salud solo lo ven el tatuador asignado y el dueño.</p>
+    </section>
+  </main>
+  <nav th:replace="~{fragmentos :: menu('trabajos')}"></nav>
+</div>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Abonos por validar')}"></head>
+<body>
+<div class="app">
+  <header th:replace="~{fragmentos :: barra('Abonos por validar', null)}"></header>
+  <main>
+    <div th:replace="~{fragmentos :: mensajes}"></div>
+    <p class="sub">Revisa en el banco que la transferencia llegó y valida el abono. Si no llegó, recházalo con el motivo.</p>
+
+    <!-- CU03 paso 2: comprobante, valor acordado, abonos anteriores y saldo -->
+    <section th:each="a : ${abonos}" class="tarjeta" th:with="t=${a.trabajo}">
+      <div class="fila">
+        <b th:text="${t.cliente.nombre}">Camila Rojas</b>
+        <span class="cifra" th:text="${@fmt.pesos(a.monto)}">$30.000</span>
+      </div>
+      <p class="chico">
+        <a th:href="@{/trabajos/{id}(id=${t.id})}" th:text="${#strings.abbreviate(t.idea, 50)}">Mandala</a>
+        · <span th:text="${t.tatuador.nombreCorto}">Valentina</span>
+      </p>
+      <p class="muy-chico" th:text="'Subido el ' + ${@fmt.fechaHora(a.fechaRegistro)}">Subido</p>
+      <div class="comprobante" style="margin:8px 0">
+        <a th:href="@{/trabajos/{id}/archivos/{r}(id=${t.id}, r=${a.comprobante})}" target="_blank" rel="noopener">
+          <img th:if="${!#strings.endsWith(a.comprobante, '.pdf')}" th:src="@{/trabajos/{id}/archivos/{r}(id=${t.id}, r=${a.comprobante})}" alt="Comprobante de transferencia">
+          <span th:if="${#strings.endsWith(a.comprobante, '.pdf')}">Abrir comprobante (PDF)</span>
+        </a>
+      </div>
+      <dl class="datos">
+        <dt>Valor acordado</dt><dd th:text="${@fmt.pesos(t.valorAcordado())}">$200.000</dd>
+        <dt>Abonos validados</dt><dd th:text="${@fmt.pesos(t.valorAcordado() - t.saldoPendiente())}">$0</dd>
+        <dt>Saldo pendiente</dt><dd th:text="${@fmt.pesos(t.saldoPendiente())}">$200.000</dd>
+      </dl>
+      <form th:action="@{/abonos/{id}/validar(id=${a.id})}" method="post">
+        <button class="boton" type="submit">Validar abono</button>
+      </form>
+      <details style="margin-top:6px">
+        <summary class="chico" style="cursor:pointer;padding:8px 0">No llegó o no coincide: rechazar</summary>
+        <form th:action="@{/abonos/{id}/rechazar(id=${a.id})}" method="post">
+          <label class="campo" th:for="'motivo' + ${a.id}">Motivo (lo verá el cliente)</label>
+          <input type="text" name="motivo" th:id="'motivo' + ${a.id}" required maxlength="200" placeholder="Ej.: la transferencia no ha llegado">
+          <button class="boton peligro" type="submit">Rechazar comprobante</button>
+        </form>
+      </details>
+    </section>
+    <div th:if="${#lists.isEmpty(abonos)}" class="vacio">No hay comprobantes por validar.</div>
+  </main>
+  <nav th:replace="~{fragmentos :: menu('abonos')}"></nav>
+</div>
+</body>
+</html>

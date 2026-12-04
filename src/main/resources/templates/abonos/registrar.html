@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Registrar abono')}"></head>
+<body>
+<div class="app">
+  <header th:replace="~{fragmentos :: barra('Registrar abono', '/trabajos/' + ${t.id})}"></header>
+  <main>
+    <div th:replace="~{fragmentos :: mensajes}"></div>
+    <p class="sub">Para abonos que llegaron por otro medio (CU03 1a). Quedan validados con tu nombre.</p>
+    <section class="tarjeta">
+      <div class="fila"><b th:text="${t.cliente.nombre}">Cliente</b><span class="estado" th:classappend="${t.estado.name()}" th:text="${t.estado.etiqueta}">Aceptado</span></div>
+      <p class="chico" th:text="${#strings.abbreviate(t.idea, 60)}">Idea</p>
+      <p>Saldo pendiente: <span class="cifra" th:text="${@fmt.pesos(t.saldoPendiente())}">$600.000</span></p>
+    </section>
+    <form th:action="@{/trabajos/{id}/abonos/nuevo(id=${t.id})}" method="post" enctype="multipart/form-data" class="tarjeta">
+      <div class="dos-columnas">
+        <div>
+          <label class="campo" for="monto">Monto ($)</label>
+          <input id="monto" name="monto" type="number" inputmode="numeric" min="1" step="1" required th:value="${monto}">
+        </div>
+        <div>
+          <label class="campo" for="fecha">Fecha de la transferencia</label>
+          <input id="fecha" name="fecha" type="date" th:max="${hoy}" required th:value="${fecha}">
+        </div>
+      </div>
+      <label class="subir">
+        <b>Comprobante</b><br><span class="muy-chico">Foto (JPG o PNG) o PDF, de hasta 10 MB</span>
+        <input type="file" name="comprobante" accept="image/jpeg,image/png,application/pdf" required>
+      </label>
+      <button class="boton" type="submit">Guardar abono</button>
+    </form>
+  </main>
+  <nav th:replace="~{fragmentos :: menu('trabajos')}"></nav>
+</div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Solicitudes')}"></head>
+<body>
+<div class="app">
+  <header th:replace="~{fragmentos :: barra('Solicitudes por cotizar', null)}"></header>
+  <main>
+    <div th:replace="~{fragmentos :: mensajes}"></div>
+    <!-- RF02.1: trabajos en estado Solicitado asignados al tatuador, del más antiguo al más nuevo -->
+    <a th:each="t : ${solicitudes}" class="tarjeta enlace" th:href="@{/solicitudes/{id}(id=${t.id})}">
+      <div class="fila"><b th:text="${t.cliente.nombre}">Camila</b>
+        <span class="muy-chico" th:text="${@fmt.fechaHora(t.fechaSolicitud)}">2 dic, 10:00</span></div>
+      <p th:text="${#strings.abbreviate(t.idea, 90)}">Idea</p>
+      <p class="chico" th:text="${t.zona.etiqueta} + ' · ' + ${t.tamanoCm} + ' cm · ' + ${#lists.size(t.referencias)} + ' referencia(s)'">Mano · 6 cm</p>
+    </a>
+    <div th:if="${#lists.isEmpty(solicitudes)}" class="vacio">No tienes solicitudes pendientes. 🎉</div>
+  </main>
+  <nav th:replace="~{fragmentos :: menu('solicitudes')}"></nav>
+</div>
+</body>
+</html>

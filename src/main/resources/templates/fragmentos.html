@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<!-- Piezas comunes a todas las pantallas (uniformidad): cabecera, barra superior, avisos y menú por rol. -->
+
+<head th:fragment="cabeza(titulo)">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${titulo} + ' · InkFlow'">InkFlow</title>
+  <link rel="stylesheet" th:href="@{/css/inkflow.css}">
+</head>
+
+<body>
+
+<header th:fragment="barra(titulo, volver)" class="barra">
+  <a th:if="${volver != null}" th:href="@{${volver}}" class="volver" aria-label="Volver">‹ Volver</a>
+  <span th:if="${volver == null}" class="marca">Ink<span>Flow</span></span>
+  <span class="titulo" th:text="${titulo}">Título</span>
+  <form th:action="@{/logout}" method="post"><button class="salir" type="submit">Salir</button></form>
+</header>
+
+<div th:fragment="mensajes">
+  <div th:if="${exito}" class="aviso exito" role="status" th:text="${exito}">Listo</div>
+  <div th:if="${error}" class="aviso error" role="alert" th:text="${error}">Error</div>
+</div>
+
+<nav th:fragment="menu(activo)" class="menu" aria-label="Menú principal">
+  <div class="items">
+    <a th:href="@{/trabajos}" th:classappend="${activo == 'trabajos'} ? 'activo'">
+      <span class="ico" aria-hidden="true">▤</span><span th:text="${esCliente} ? 'Mis trabajos' : 'Trabajos'">Trabajos</span></a>
+    <a th:if="${esCliente}" th:href="@{/trabajos/nuevo}" th:classappend="${activo == 'nuevo'} ? 'activo'">
+      <span class="ico" aria-hidden="true">＋</span><span>Cotizar</span></a>
+    <a th:if="${esTatuador}" th:href="@{/solicitudes}" th:classappend="${activo == 'solicitudes'} ? 'activo'">
+      <span class="ico" aria-hidden="true">✎</span><span>Solicitudes</span></a>
+    <a th:if="${esTatuador}" th:href="@{/disponibilidad}" th:classappend="${activo == 'horario'} ? 'activo'">
+      <span class="ico" aria-hidden="true">◷</span><span>Mi horario</span></a>
+    <a th:if="${esTatuador or esRecepcion}" th:href="@{/abonos}" th:classappend="${activo == 'abonos'} ? 'activo'">
+      <span class="ico" aria-hidden="true">$</span><span>Abonos</span></a>
+  </div>
+</nav>
+
+</body>
+</html>

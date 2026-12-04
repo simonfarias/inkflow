@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Confirmar reserva')}"></head>
+<body>
+<div class="app">
+  <header th:replace="~{fragmentos :: barra(${t.tieneAbonoVigente()} ? 'Confirmar' : 'Abono', '/trabajos/' + ${t.id} + '/reservar')}"></header>
+  <main>
+    <div th:replace="~{fragmentos :: mensajes}"></div>
+    <!-- Pantalla C del wireframe: CU07 paso 6 y, sin abono vigente, CU18 -->
+    <section class="tarjeta">
+      <div class="rotulo">Tu hora</div>
+      <p><b th:text="${@fmt.bloque(b)}">martes 24 de noviembre, 11:00 a 14:00</b></p>
+      <p class="chico" th:text="'con ' + ${t.tatuador.nombre}">con Juan Pablo</p>
+    </section>
+
+    <form th:action="@{/trabajos/{id}/reservar(id=${t.id})}" method="post" enctype="multipart/form-data">
+      <input type="hidden" name="bloque" th:value="${b.id}">
+      <input type="hidden" name="acepta" value="true">
+
+      <th:block th:if="${t.tieneAbonoVigente()}">
+        <div class="aviso exito">Tu abono está validado: la sesión queda confirmada al tiro.</div>
+        <button class="boton" type="submit">Confirmar reserva</button>
+      </th:block>
+
+      <th:block th:if="${!t.tieneAbonoVigente() and t.tieneAbonoPendiente()}">
+        <div class="aviso info">El estudio está revisando tu comprobante. Tu hora quedará <b style="display:inline">prerreservada</b>
+          y se confirma cuando lo validen.</div>
+        <button class="boton" type="submit">Prerreservar esta hora</button>
+      </th:block>
+
+      <th:block th:if="${!t.tieneAbonoVigente() and !t.tieneAbonoPendiente()}">
+        <section class="tarjeta">
+          <div class="rotulo">Transfiere el abono</div>
+          <p>Monto: <span class="cifra" th:text="${@fmt.pesos(t.cotizacion.montoAbono)}">$40.000</span></p>
+          <p class="chico" id="datosTransferencia" th:text="${estudio.datosTransferencia}">Banco · cuenta · titular</p>
+          <!-- Recuperabilidad y familiaridad: copiar los datos evita errores al transferir (wireframe C) -->
+          <button type="button" class="enlace" id="copiarDatos" hidden>Copiar datos</button>
+        </section>
+        <!-- Guía al usuario: formatos aceptados y qué significa quedar prerreservado, antes del error -->
+        <label class="subir">
+          <b>⬆ Sube la foto o el PDF del comprobante</b><br>
+          <span class="muy-chico">JPG, PNG o PDF, de hasta 10 MB</span>
+          <input type="file" name="comprobante" accept="image/jpeg,image/png,application/pdf" required>
+        </label>
+        <div class="aviso info">Tu hora quedará <b style="display:inline">prerreservada</b>: nadie más puede tomarla mientras el
+          estudio revisa tu transferencia.</div>
+        <button class="boton" type="submit">Confirmar reserva</button>
+      </th:block>
+
+      <a class="boton contorno" th:href="@{/trabajos/{id}/reservar(id=${t.id}, semana=${b.fecha})}">Volver y elegir otra hora</a>
+    </form>
+  </main>
+  <nav th:replace="~{fragmentos :: menu('trabajos')}"></nav>
+</div>
+<script>
+  // Mejora progresiva: el botón solo aparece si el navegador permite copiar.
+  (function () {
+    var b = document.getElementById('copiarDatos'), d = document.getElementById('datosTransferencia');
+    if (!b || !d || !navigator.clipboard) return;
+    b.hidden = false;
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(d.textContent.trim()).then(function () { b.textContent = 'Datos copiados'; });
+    });
+  })();
+</script>
+</body>
+</html>

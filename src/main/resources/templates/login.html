@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Ingresar')}"></head>
+<body>
+<div class="app">
+  <main class="ingreso">
+    <div class="logo">Ink<span>Flow</span></div>
+    <p class="sub" style="text-align:center">Estudio Alter Ego · cotizaciones, abonos y horas en un solo lugar</p>
+
+    <div th:if="${param.error}" class="aviso error" role="alert">El correo o la contraseña no son correctos.</div>
+    <div th:if="${param.salir}" class="aviso exito" role="status">Cerraste tu sesión.</div>
+
+    <form th:action="@{/login}" method="post" class="tarjeta">
+      <label class="campo" for="correo">Correo</label>
+      <input id="correo" name="correo" type="email" autocomplete="username" required autofocus>
+      <label class="campo" for="clave">Contraseña</label>
+      <input id="clave" name="clave" type="password" autocomplete="current-password" required>
+      <button class="boton" type="submit">Ingresar</button>
+    </form>
+
+    <details class="tarjeta demo">
+      <summary><b>Cuentas de demostración</b> (contraseña <code>inkflow123</code>)</summary>
+      <table>
+        <tr><td>camila@inkflow.cl</td><td>Cliente</td></tr>
+        <tr><td>diego@inkflow.cl</td><td>Cliente</td></tr>
+        <tr><td>juanpablo@alterego.cl</td><td>Tatuador</td></tr>
+        <tr><td>valentina@alterego.cl</td><td>Tatuadora</td></tr>
+        <tr><td>recepcion@alterego.cl</td><td>Recepción</td></tr>
+        <tr><td>dueno@alterego.cl</td><td>Dueño</td></tr>
+      </table>
+    </details>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Rechazar cotización')}"></head>
+<body>
+<div class="app">
+  <header th:replace="~{fragmentos :: barra('Rechazar cotización', '/trabajos/' + ${id})}"></header>
+  <main>
+    <!-- CU15 3a: confirmación antes de una acción que no se puede deshacer (recuperabilidad) -->
+    <div class="dialogo" role="alertdialog" aria-labelledby="pregunta">
+      <h1 id="pregunta">¿Rechazar la cotización?</h1>
+      <p>El trabajo quedará <b>cancelado</b> y, si cambias de opinión, tendrás que pedir una cotización nueva.</p>
+      <a class="boton" th:href="@{/trabajos/{id}(id=${id})}">No, volver a mi trabajo</a>
+      <form th:action="@{/trabajos/{id}/rechazar(id=${id})}" method="post">
+        <button class="boton peligro" type="submit">Sí, rechazar</button>
+      </form>
+    </div>
+  </main>
+  <nav th:replace="~{fragmentos :: menu('trabajos')}"></nav>
+</div>
+</body>
+</html>

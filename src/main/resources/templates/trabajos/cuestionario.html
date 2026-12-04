@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Cuestionario de salud')}"></head>
+<body>
+<div class="app">
+  <header th:replace="~{fragmentos :: barra('Cuestionario de salud', '/trabajos/' + ${t.id})}"></header>
+  <main>
+    <h1 th:text="${t.cliente.nombre}">Diego Soto</h1>
+    <div class="aviso neutro">Datos sensibles (Ley 21.719). Este acceso quedó registrado con tu usuario, la fecha y la hora.</div>
+    <section class="tarjeta">
+      <dl class="datos">
+        <th:block th:each="r : ${cuestionario.respuestas}">
+          <dt th:text="${r.key}">Pregunta</dt><dd th:text="${r.value}">Respuesta</dd>
+        </th:block>
+      </dl>
+    </section>
+  </main>
+  <nav th:replace="~{fragmentos :: menu('trabajos')}"></nav>
+</div>
+</body>
+</html>

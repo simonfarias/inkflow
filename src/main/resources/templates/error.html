@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza(${titulo} ?: 'Error')}"></head>
+<body>
+<div class="app">
+  <th:block th:if="${yo != null}"><header th:replace="~{fragmentos :: barra(${titulo} ?: 'Error', '/trabajos')}"></header></th:block>
+  <main>
+    <div class="dialogo">
+      <h1 th:text="${titulo} ?: 'Algo salió mal'">Algo salió mal</h1>
+      <p th:text="${mensaje} ?: 'No pudimos completar lo que pediste.'">Mensaje</p>
+      <a class="boton" th:href="@{/trabajos}">Ir a mis trabajos</a>
+      <a class="boton contorno" href="javascript:history.back()">Volver</a>
+    </div>
+  </main>
+  <th:block th:if="${yo != null}"><nav th:replace="~{fragmentos :: menu('')}"></nav></th:block>
+</div>
+</body>
+</html>

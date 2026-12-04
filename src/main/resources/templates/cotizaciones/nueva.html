@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Pedir cotización')}"></head>
+<body>
+<div class="app">
+  <header th:replace="~{fragmentos :: barra('Pedir cotización', '/trabajos')}"></header>
+  <main>
+    <div th:replace="~{fragmentos :: mensajes}"></div>
+    <p class="sub">Cuéntale al tatuador qué quieres. Te responderá con el precio y el abono para reservar.</p>
+
+    <!-- CU01 / RF01.1. Los datos escritos se conservan si algo falla (CU01 3a y 4a). -->
+    <form th:action="@{/trabajos/nuevo}" method="post" enctype="multipart/form-data" class="tarjeta">
+      <label class="campo" for="idea">Tu idea</label>
+      <textarea id="idea" name="idea" maxlength="2000" required
+                placeholder="Ej.: una golondrina tradicional pequeña, a color" th:text="${idea}"></textarea>
+
+      <label class="campo" for="idTatuador">Tatuador</label>
+      <select id="idTatuador" name="idTatuador" required>
+        <option value="">Elige un tatuador</option>
+        <option th:each="p : ${tatuadores}" th:value="${p.id}" th:text="${p.nombre}" th:selected="${p.id == idTatuador}">Juan Pablo</option>
+      </select>
+
+      <div class="dos-columnas">
+        <div>
+          <label class="campo" for="zona">Zona del cuerpo</label>
+          <select id="zona" name="zona" required>
+            <option value="">Elige</option>
+            <option th:each="z : ${zonas}" th:value="${z}" th:text="${z.etiqueta}" th:selected="${z == zona}">Brazo</option>
+          </select>
+        </div>
+        <div>
+          <label class="campo" for="tamanoCm">Tamaño (cm)</label>
+          <input id="tamanoCm" name="tamanoCm" type="number" inputmode="numeric" min="1" max="100" required th:value="${tamanoCm}">
+        </div>
+      </div>
+      <p class="ayuda">El tamaño es aproximado: el lado más largo, de 1 a 100 cm.</p>
+
+      <label class="subir">
+        <b>Imágenes de referencia</b> (opcional)<br>
+        <span class="muy-chico">Hasta 5 imágenes JPG o PNG, de hasta 10 MB cada una</span>
+        <input type="file" name="referencias" accept="image/jpeg,image/png" multiple>
+      </label>
+
+      <button class="boton" type="submit">Enviar solicitud</button>
+    </form>
+  </main>
+  <nav th:replace="~{fragmentos :: menu('nuevo')}"></nav>
+</div>
+</body>
+</html>
