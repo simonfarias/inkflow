@@ -13,7 +13,7 @@ Sistema de gestión para un estudio de tatuajes. Proyecto semestral de Fundament
 |---|---|
 | `docs/` | Documento técnico (L1 + ERS del L2), L1, LAB3 y la entrevista con el tatuador |
 | `LAB4/` | Arquitectura, diagrama de clases refinado y wireframes (fuentes en `LAB4/fuentes`) |
-| `docs/LAB5/` | Esbozo del plan de pruebas y trazabilidad diseño → implementación del prototipo |
+| `docs/LAB5/` | Esbozo del plan de pruebas (también en .docx), trazabilidad diseño → implementación del prototipo y presentación del video |
 | `src/` | Código del prototipo (desde el LAB5) |
 
 ## Prototipo (LAB5)
