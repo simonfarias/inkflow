@@ -15,6 +15,7 @@ Sistema de gestión para un estudio de tatuajes. Proyecto semestral de Fundament
 | `LAB4/` | Arquitectura, diagrama de clases refinado y wireframes (fuentes en `LAB4/fuentes`) |
 | `docs/LAB5/` | Esbozo del plan de pruebas (también en .docx), trazabilidad diseño → implementación del prototipo y presentación del video |
 | `docs/LAB6/` | **Documento técnico final** (`InkFlow_Documento_Tecnico_Final.docx` y `.pdf`), que integra L1 a L6; plan de pruebas con su evidencia de ejecución (`plan-de-pruebas.md`, `evidencia/`), pauta para celulares reales, y presentación del LAB6 con su pauta para exponer. Las fuentes del documento están en `docs/LAB6/fuentes/` |
+| `docs/LAB7/` | Presentación final del proyecto (`InkFlow_L7_presentacion_final.pptx`) y pauta para exponerla. Se generan con `deck7.py` y `pauta7.py`, en `docs/LAB6/fuentes/` |
 | `src/` | Código del prototipo (desde el LAB5) y pruebas (desde el LAB6, también de sistema) |
 
 ## Prototipo (LAB5)
