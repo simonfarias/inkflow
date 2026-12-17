@@ -14,7 +14,8 @@ Sistema de gestión para un estudio de tatuajes. Proyecto semestral de Fundament
 | `docs/` | Documento técnico (L1 + ERS del L2), L1, LAB3 y la entrevista con el tatuador |
 | `LAB4/` | Arquitectura, diagrama de clases refinado y wireframes (fuentes en `LAB4/fuentes`) |
 | `docs/LAB5/` | Esbozo del plan de pruebas (también en .docx), trazabilidad diseño → implementación del prototipo y presentación del video |
-| `src/` | Código del prototipo (desde el LAB5) |
+| `docs/LAB6/` | **Documento técnico final** (`InkFlow_Documento_Tecnico_Final.docx` y `.pdf`), que integra L1 a L6; plan de pruebas con su evidencia de ejecución (`plan-de-pruebas.md`, `evidencia/`), pauta para celulares reales, y presentación del LAB6 con su pauta para exponer. Las fuentes del documento están en `docs/LAB6/fuentes/` |
+| `src/` | Código del prototipo (desde el LAB5) y pruebas (desde el LAB6, también de sistema) |
 
 ## Prototipo (LAB5)
 
@@ -57,15 +58,17 @@ export INKFLOW_DB_PASSWORD=...
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=postgres
 ```
 
-El perfil `postgres` crea las tablas (`ddl-auto=update`) y no carga datos de demostración. Este perfil todavía no se ha probado contra un servidor PostgreSQL real.
+El perfil `postgres` crea las tablas (`ddl-auto=update`) y no carga datos de demostración. Las pruebas de unidad e integración pasan contra PostgreSQL 16 (ver más abajo).
 
 ### Pruebas
 
 ```bash
-./mvnw test
+./mvnw test                                                          # todo, incluidas las de sistema con navegador
+./mvnw test -DexcludedGroups=sistema                                 # sin las de sistema, más rápido
+./mvnw test -Dinkflow.pruebas.bd=postgres -DexcludedGroups=sistema   # contra PostgreSQL 16 embebido
 ```
 
-141 pruebas JUnit 5 (dominio, servicios con Spring y H2, concurrencia y pantallas con MockMvc). Las de servicio usan un reloj fijo (lunes 7 de diciembre de 2026, 10:00) para que los plazos de 48 horas no dependan del día en que se corren.
+175 pruebas JUnit 5 en tres niveles: unidad (dominio), integración (servicios con Spring, concurrencia, pantallas con MockMvc y esquema en PostgreSQL) y sistema (Playwright con Chromium a 360 px: flujos entre roles, seguridad, uso en celular y tiempos con 4G). La primera vez se descargan Chromium y el binario de PostgreSQL; no hace falta instalar nada. Todas usan un reloj fijo (lunes 7 de diciembre de 2026, 10:00) para que los plazos de 48 horas no dependan del día en que se corren. El plan, los resultados y los defectos encontrados están en [`docs/LAB6/plan-de-pruebas.md`](docs/LAB6/plan-de-pruebas.md).
 
 ## Cuentas de demostración
 

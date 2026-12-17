@@ -1,0 +1,136 @@
+usuario;pantalla;desborde_px;control;alto_px;cumple
+sin sesión;/login;0;correo;45;sí
+sin sesión;/login;0;clave;45;sí
+sin sesión;/login;0;Ingresar;50;sí
+sin sesión;/login;0;Cuentas de demostración (contraseña inkf;65;sí
+camila@inkflow.cl;/trabajos;0;Pedir una cotización;50;sí
+camila@inkflow.cl;/trabajos;0;▤;56;sí
+camila@inkflow.cl;/trabajos;0;＋;56;sí
+camila@inkflow.cl;/trabajos/nuevo;0;‹ Volver;44;sí
+camila@inkflow.cl;/trabajos/nuevo;0;idea;96;sí
+camila@inkflow.cl;/trabajos/nuevo;0;Elige un tatuador;45;sí
+camila@inkflow.cl;/trabajos/nuevo;0;Elige;45;sí
+camila@inkflow.cl;/trabajos/nuevo;0;tamanoCm;45;sí
+camila@inkflow.cl;/trabajos/nuevo;0;Imágenes de referencia (opcional);136;sí
+camila@inkflow.cl;/trabajos/nuevo;0;Enviar solicitud;50;sí
+camila@inkflow.cl;/trabajos/nuevo;0;▤;56;sí
+camila@inkflow.cl;/trabajos/nuevo;0;＋;56;sí
+camila@inkflow.cl;/trabajos/1;0;‹ Volver;44;sí
+camila@inkflow.cl;/trabajos/1;0;Reservar sesión;50;sí
+camila@inkflow.cl;/trabajos/1;0;▤;56;sí
+camila@inkflow.cl;/trabajos/1;0;＋;56;sí
+camila@inkflow.cl;/trabajos/1/reservar;0;‹ Volver;44;sí
+camila@inkflow.cl;/trabajos/1/reservar;0;12:00 a 15:00;76;sí
+camila@inkflow.cl;/trabajos/1/reservar;0;16:00 a 20:00;76;sí
+camila@inkflow.cl;/trabajos/1/reservar;0;12:00 a 15:00;76;sí
+camila@inkflow.cl;/trabajos/1/reservar;0;16:00 a 20:00;76;sí
+camila@inkflow.cl;/trabajos/1/reservar;0;12:00 a 15:00;76;sí
+camila@inkflow.cl;/trabajos/1/reservar;0;16:00 a 20:00;76;sí
+camila@inkflow.cl;/trabajos/1/reservar;0;Leí y acepto las condiciones de cancelac;44;sí
+camila@inkflow.cl;/trabajos/1/reservar;0;Continuar;50;sí
+camila@inkflow.cl;/trabajos/1/reservar;0;▤;56;sí
+camila@inkflow.cl;/trabajos/1/reservar;0;＋;56;sí
+camila@inkflow.cl;/trabajos/5;0;‹ Volver;44;sí
+camila@inkflow.cl;/trabajos/5;0;Reagendar;44;sí
+camila@inkflow.cl;/trabajos/5;0;Cancelar sesión;44;sí
+camila@inkflow.cl;/trabajos/5;0;▤;56;sí
+camila@inkflow.cl;/trabajos/5;0;＋;56;sí
+diego@inkflow.cl;/trabajos/3;0;‹ Volver;44;sí
+diego@inkflow.cl;/trabajos/3;0;Reservar sesión;50;sí
+diego@inkflow.cl;/trabajos/3;0;Reagendar;44;sí
+diego@inkflow.cl;/trabajos/3;0;Cancelar sesión;44;sí
+diego@inkflow.cl;/trabajos/3;0;▤;56;sí
+diego@inkflow.cl;/trabajos/3;0;＋;56;sí
+diego@inkflow.cl;/trabajos/4;0;‹ Volver;44;sí
+diego@inkflow.cl;/trabajos/4;0;Aceptar cotización;50;sí
+diego@inkflow.cl;/trabajos/4;0;Rechazar;50;sí
+diego@inkflow.cl;/trabajos/4;0;▤;56;sí
+diego@inkflow.cl;/trabajos/4;0;＋;56;sí
+diego@inkflow.cl;/trabajos/4/rechazar;0;‹ Volver;44;sí
+diego@inkflow.cl;/trabajos/4/rechazar;0;No, volver a mi trabajo;50;sí
+diego@inkflow.cl;/trabajos/4/rechazar;0;Sí, rechazar;50;sí
+diego@inkflow.cl;/trabajos/4/rechazar;0;▤;56;sí
+diego@inkflow.cl;/trabajos/4/rechazar;0;＋;56;sí
+diego@inkflow.cl;/sesiones/…/cancelar;0;‹ Volver;44;sí
+diego@inkflow.cl;/sesiones/…/cancelar;0;Mantener mi sesión;50;sí
+diego@inkflow.cl;/sesiones/…/cancelar;0;Cancelar de todos modos;50;sí
+diego@inkflow.cl;/sesiones/…/cancelar;0;▤;56;sí
+diego@inkflow.cl;/sesiones/…/cancelar;0;＋;56;sí
+juanpablo@alterego.cl;/trabajos;0;q;45;sí
+juanpablo@alterego.cl;/trabajos;0;Todos;45;sí
+juanpablo@alterego.cl;/trabajos;0;Buscar;44;sí
+juanpablo@alterego.cl;/trabajos;0;▤;56;sí
+juanpablo@alterego.cl;/trabajos;0;✎;56;sí
+juanpablo@alterego.cl;/trabajos;0;◷;56;sí
+juanpablo@alterego.cl;/trabajos;0;$;56;sí
+juanpablo@alterego.cl;/solicitudes;0;▤;56;sí
+juanpablo@alterego.cl;/solicitudes;0;✎;56;sí
+juanpablo@alterego.cl;/solicitudes;0;◷;56;sí
+juanpablo@alterego.cl;/solicitudes;0;$;56;sí
+juanpablo@alterego.cl;/solicitudes/2;0;‹ Volver;44;sí
+juanpablo@alterego.cl;/solicitudes/2;0;Precio cerrado;46;sí
+juanpablo@alterego.cl;/solicitudes/2;0;Precio por sesión;46;sí
+juanpablo@alterego.cl;/solicitudes/2;0;valor;45;sí
+juanpablo@alterego.cl;/solicitudes/2;0;montoAbono;45;sí
+juanpablo@alterego.cl;/solicitudes/2;0;sesiones;45;sí
+juanpablo@alterego.cl;/solicitudes/2;0;duracionHoras;45;sí
+juanpablo@alterego.cl;/solicitudes/2;0;Enviar cotización;50;sí
+juanpablo@alterego.cl;/solicitudes/2;0;▤;56;sí
+juanpablo@alterego.cl;/solicitudes/2;0;✎;56;sí
+juanpablo@alterego.cl;/solicitudes/2;0;◷;56;sí
+juanpablo@alterego.cl;/solicitudes/2;0;$;56;sí
+juanpablo@alterego.cl;/disponibilidad;0;fecha;47;sí
+juanpablo@alterego.cl;/disponibilidad;0;inicio;47;sí
+juanpablo@alterego.cl;/disponibilidad;0;termino;47;sí
+juanpablo@alterego.cl;/disponibilidad;0;Agregar;50;sí
+juanpablo@alterego.cl;/disponibilidad;0;Eliminar;44;sí
+juanpablo@alterego.cl;/disponibilidad;0;Eliminar;44;sí
+juanpablo@alterego.cl;/disponibilidad;0;Eliminar;44;sí
+juanpablo@alterego.cl;/disponibilidad;0;Eliminar;44;sí
+juanpablo@alterego.cl;/disponibilidad;0;Eliminar;44;sí
+juanpablo@alterego.cl;/disponibilidad;0;Eliminar;44;sí
+juanpablo@alterego.cl;/disponibilidad;0;▤;56;sí
+juanpablo@alterego.cl;/disponibilidad;0;✎;56;sí
+juanpablo@alterego.cl;/disponibilidad;0;◷;56;sí
+juanpablo@alterego.cl;/disponibilidad;0;$;56;sí
+juanpablo@alterego.cl;/trabajos/3;0;‹ Volver;44;sí
+juanpablo@alterego.cl;/trabajos/3;0;Registrar abono recibido;44;sí
+juanpablo@alterego.cl;/trabajos/3;0;Reagendar;44;sí
+juanpablo@alterego.cl;/trabajos/3;0;Cancelar sesión;44;sí
+juanpablo@alterego.cl;/trabajos/3;0;Ver cuestionario de salud;44;sí
+juanpablo@alterego.cl;/trabajos/3;0;▤;56;sí
+juanpablo@alterego.cl;/trabajos/3;0;✎;56;sí
+juanpablo@alterego.cl;/trabajos/3;0;◷;56;sí
+juanpablo@alterego.cl;/trabajos/3;0;$;56;sí
+juanpablo@alterego.cl;/trabajos/3/cuestionario;0;‹ Volver;44;sí
+juanpablo@alterego.cl;/trabajos/3/cuestionario;0;▤;56;sí
+juanpablo@alterego.cl;/trabajos/3/cuestionario;0;✎;56;sí
+juanpablo@alterego.cl;/trabajos/3/cuestionario;0;◷;56;sí
+juanpablo@alterego.cl;/trabajos/3/cuestionario;0;$;56;sí
+recepcion@alterego.cl;/trabajos;0;q;45;sí
+recepcion@alterego.cl;/trabajos;0;Todos;45;sí
+recepcion@alterego.cl;/trabajos;0;Buscar;44;sí
+recepcion@alterego.cl;/trabajos;0;▤;56;sí
+recepcion@alterego.cl;/trabajos;0;$;56;sí
+recepcion@alterego.cl;/abonos;0;Validar abono;50;sí
+recepcion@alterego.cl;/abonos;0;No llegó o no coincide: rechazar;44;sí
+recepcion@alterego.cl;/abonos;0;motivo;45;sí
+recepcion@alterego.cl;/abonos;0;BUTTON;50;sí
+recepcion@alterego.cl;/abonos;0;▤;56;sí
+recepcion@alterego.cl;/abonos;0;$;56;sí
+recepcion@alterego.cl;/trabajos/1/abonos/nuevo;0;‹ Volver;44;sí
+recepcion@alterego.cl;/trabajos/1/abonos/nuevo;0;monto;45;sí
+recepcion@alterego.cl;/trabajos/1/abonos/nuevo;0;fecha;47;sí
+recepcion@alterego.cl;/trabajos/1/abonos/nuevo;0;Comprobante;115;sí
+recepcion@alterego.cl;/trabajos/1/abonos/nuevo;0;Guardar abono;50;sí
+recepcion@alterego.cl;/trabajos/1/abonos/nuevo;0;▤;56;sí
+recepcion@alterego.cl;/trabajos/1/abonos/nuevo;0;$;56;sí
+recepcion@alterego.cl;/trabajos/3/cuestionario;0;‹ Volver;44;sí
+recepcion@alterego.cl;/trabajos/3/cuestionario;0;Ir a mis trabajos;50;sí
+recepcion@alterego.cl;/trabajos/3/cuestionario;0;Volver;50;sí
+recepcion@alterego.cl;/trabajos/3/cuestionario;0;▤;56;sí
+recepcion@alterego.cl;/trabajos/3/cuestionario;0;$;56;sí
+dueno@alterego.cl;/trabajos;0;q;45;sí
+dueno@alterego.cl;/trabajos;0;Todos;45;sí
+dueno@alterego.cl;/trabajos;0;Buscar;44;sí
+dueno@alterego.cl;/trabajos;0;▤;56;sí

@@ -34,7 +34,7 @@
         <button class="boton" type="submit">Validar abono</button>
       </form>
       <details style="margin-top:6px">
-        <summary class="chico" style="cursor:pointer;padding:8px 0">No llegó o no coincide: rechazar</summary>
+        <summary class="chico">No llegó o no coincide: rechazar</summary>
         <form th:action="@{/abonos/{id}/rechazar(id=${a.id})}" method="post">
           <label class="campo" th:for="'motivo' + ${a.id}">Motivo (lo verá el cliente)</label>
           <input type="text" name="motivo" th:id="'motivo' + ${a.id}" required maxlength="200" placeholder="Ej.: la transferencia no ha llegado">

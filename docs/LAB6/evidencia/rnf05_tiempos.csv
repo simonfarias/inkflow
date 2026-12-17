@@ -1,0 +1,11 @@
+pantalla;red;mediana_ms;maximo_ms;limite_ms;cumple
+Ficha del trabajo (tatuador);sin límite;11;15;3000;sí
+Ficha del trabajo (tatuador);4G lento;400;417;3000;sí
+Mi horario, semana (tatuador);sin límite;11;14;3000;sí
+Mi horario, semana (tatuador);4G lento;413;422;3000;sí
+Lista de trabajos (tatuador);sin límite;12;14;3000;sí
+Lista de trabajos (tatuador);4G lento;401;415;3000;sí
+Ficha del trabajo (cliente);sin límite;9;10;3000;sí
+Ficha del trabajo (cliente);4G lento;400;405;3000;sí
+Elegir hora, semana (cliente);sin límite;10;19;3000;sí
+Elegir hora, semana (cliente);4G lento;403;415;3000;sí

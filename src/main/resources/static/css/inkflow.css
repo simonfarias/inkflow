@@ -62,6 +62,7 @@ a { color: inherit; }
   color: var(--gris-1);
   padding: 6px 8px 6px 0;
   white-space: nowrap;
+  display: inline-flex; align-items: center; min-height: 44px; /* RNF03: objetivo táctil de 44 px (DEF-03) */
 }
 .barra .titulo { flex: 1; font-weight: 700; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .barra .marca { font-weight: 800; letter-spacing: .02em; }
@@ -135,7 +136,7 @@ h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: v
 }
 .boton.contorno { background: var(--tarjeta); color: var(--tinta); }
 .boton.peligro { background: var(--tarjeta); color: var(--acento); border-color: var(--acento); }
-.boton.chico { display: inline-block; width: auto; min-height: 36px; padding: 6px 12px; font-size: 13px; margin-top: 0; }
+.boton.chico { display: inline-flex; align-items: center; justify-content: center; width: auto; min-height: 44px; padding: 6px 12px; font-size: 13px; margin-top: 0; }
 .boton:disabled, .boton[aria-disabled="true"] { background: var(--gris-3); border-color: var(--gris-3); color: #fff; cursor: not-allowed; }
 .botones-fila { display: flex; gap: 8px; }
 .botones-fila > * { flex: 1; }
@@ -169,8 +170,9 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--tinta); out
 }
 .subir input { display: block; margin: 10px auto 0; max-width: 100%; font-size: 13px; }
 
-.aceptar { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0; font-size: 14px; cursor: pointer; }
-.aceptar input { width: 22px; height: 22px; flex: none; margin-top: 1px; accent-color: var(--tinta); }
+.aceptar { display: flex; gap: 10px; align-items: center; min-height: 44px; margin: 12px 0; font-size: 14px; cursor: pointer; }
+.aceptar input { width: 22px; height: 22px; flex: none; margin: 0; accent-color: var(--tinta); }
+summary { padding: 12px 0; line-height: 20px; cursor: pointer; } /* RNF03: 44 px de alto (DEF-03) */
 
 /* ---------------------------------------------------------------- horas (bloques) */
 .semana {

@@ -32,11 +32,11 @@
       <div class="dos-columnas">
         <div>
           <label class="campo" for="valor">Valor ($)</label>
-          <input id="valor" name="valor" type="number" inputmode="numeric" min="1" step="1000" required th:value="${valor}">
+          <input id="valor" name="valor" type="number" inputmode="numeric" min="1" step="1" required th:value="${valor}">
         </div>
         <div>
           <label class="campo" for="montoAbono">Abono ($)</label>
-          <input id="montoAbono" name="montoAbono" type="number" inputmode="numeric" th:min="${abonoMinimo}" step="1000" required th:value="${montoAbono}">
+          <input id="montoAbono" name="montoAbono" type="number" inputmode="numeric" th:min="${abonoMinimo}" step="1" required th:value="${montoAbono}">
         </div>
         <div>
           <label class="campo" for="sesiones">Sesiones estimadas</label>

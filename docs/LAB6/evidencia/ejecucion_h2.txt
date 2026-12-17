@@ -1,0 +1,29 @@
+Ejecución completa de la suite (H2 + pruebas de sistema con Chromium)
+Fecha: 2026-12-15 01:20 (hora de Chile)
+Comando: ./mvnw test
+Java: openjdk version "25.0.5.1" 2026-11-17 LTS
+Sistema: Windows 11, Maven Wrapper
+
+Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.127 s -- in cl.usach.inkflow.dominio.BloqueTest
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in cl.usach.inkflow.dominio.PoliticaEstudioTest
+Tests run: 28, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s -- in cl.usach.inkflow.dominio.TrabajoTest
+Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in cl.usach.inkflow.dominio.ValoresLimiteTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.664 s -- in cl.usach.inkflow.InkFlowApplicationTests
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.085 s -- in cl.usach.inkflow.presentacion.PantallasTest
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.502 s -- in cl.usach.inkflow.servicio.ConcurrenciaReservaTest
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 2, Time elapsed: 0 s -- in cl.usach.inkflow.servicio.EsquemaPostgresTest
+Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.361 s -- in cl.usach.inkflow.servicio.ServicioAbonoTest
+Tests run: 22, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.061 s -- in cl.usach.inkflow.servicio.ServicioCotizacionTest
+Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in cl.usach.inkflow.servicio.ServicioDisponibilidadTest
+Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.088 s -- in cl.usach.inkflow.servicio.ServicioReservaTest
+Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.048 s -- in cl.usach.inkflow.servicio.ServicioTrabajoTest
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in cl.usach.inkflow.servicio.ValidadorArchivosTest
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.679 s -- in cl.usach.inkflow.sistema.CancelacionYHorarioSistemaTest
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.342 s -- in cl.usach.inkflow.sistema.FlujoCotizacionSistemaTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.663 s -- in cl.usach.inkflow.sistema.FlujoReservaSistemaTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.211 s -- in cl.usach.inkflow.sistema.MovilSistemaTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.59 s -- in cl.usach.inkflow.sistema.RendimientoSistemaTest
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.644 s -- in cl.usach.inkflow.sistema.SeguridadSistemaTest
+
+Tests run: 175, Failures: 0, Errors: 0, Skipped: 2
+BUILD SUCCESS
